@@ -74,7 +74,7 @@ h1,h2{
   padding: 10px;
 }
 
-.nav-buttons button {
+.nav-buttons button, .restart-btn {
   border: none;
   background-color: #4f46e5;
   padding: 10px;
@@ -85,6 +85,19 @@ h1,h2{
   transition: all 0.2s ease;
 }
 
+.btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.restart-btn{
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.green-color {
+  color: green;
+}
 .nav-buttons button:hover {
   background-color: transparent;
   color: black;

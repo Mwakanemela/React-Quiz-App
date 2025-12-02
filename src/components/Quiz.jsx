@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Results from "./Results"
 
 function Quiz() {
 
@@ -24,6 +25,7 @@ function Quiz() {
     const initialAnswers = []
     const [userAnswers, setUserAnswers] = useState(initialAnswers)
     const [currentQuestion, setCurrentQuestion] = useState(0)
+    const [isQuizComplete, setIsQuizComplete] = useState(false)
 
     const selectedAnswer = userAnswers[currentQuestion]
     const handleSelectedOption = (option) => {
@@ -35,7 +37,11 @@ function Quiz() {
     }
 
     const goToNextQuestion = () => {
-        if(currentQuestion < 3) {
+        console.log("btn clicked")
+        if(currentQuestion === questions.length - 1) {
+            setIsQuizComplete(true)
+            console.log("Quiz comple")
+        }else {
             setCurrentQuestion(currentQuestion => currentQuestion + 1)
         }
     }
@@ -44,6 +50,10 @@ function Quiz() {
         if(currentQuestion > 0) {
             setCurrentQuestion(currentQuestion => currentQuestion - 1)
         }
+    }
+
+    if(isQuizComplete) {
+        return <Results/>
     }
     return (
         <div>
@@ -55,7 +65,7 @@ function Quiz() {
 
             <div className="nav-buttons">
                 <button onClick={goToPreviousQuestion} disabled={currentQuestion === 0} className={currentQuestion === 0 ? "disabled-button" : "active-button"}>Previous</button>
-                <button onClick={goToNextQuestion} disabled={currentQuestion === 2 || !selectedAnswer } className={!selectedAnswer ? "disabled-button" : "active-button"}>{currentQuestion === 2 ? "Finish Quiz" : "Next"}</button>
+                <button onClick={goToNextQuestion} disabled={!selectedAnswer } className={!selectedAnswer ? "disabled-button" : "active-button"}>{currentQuestion === 2 ? "Finish Quiz" : "Next"}</button>
             </div>
         </div>
     )
