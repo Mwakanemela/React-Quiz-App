@@ -37,10 +37,8 @@ function Quiz() {
     }
 
     const goToNextQuestion = () => {
-        console.log("btn clicked")
         if(currentQuestion === questions.length - 1) {
             setIsQuizComplete(true)
-            console.log("Quiz comple")
         }else {
             setCurrentQuestion(currentQuestion => currentQuestion + 1)
         }
@@ -52,20 +50,26 @@ function Quiz() {
         }
     }
 
+    function restartQuiz() {
+        setUserAnswers(initialAnswers)
+        setCurrentQuestion(0)
+        setIsQuizComplete(false)
+    }
+
     if(isQuizComplete) {
-        return <Results/>
+        return <Results userAnswers={userAnswers} questions={questions} restartQuiz={restartQuiz} />
     }
     return (
         <div>
             <h2>Question {currentQuestion + 1 }</h2>
             <p className="question">{questions[currentQuestion].question}</p>
-            {questions[currentQuestion].options.map((option) =>(
-                <button className={"option" + (selectedAnswer === option ? " selected" : "")} onClick={() => handleSelectedOption(option)}>{option}</button>
+            {questions[currentQuestion].options.map((option, index) =>(
+                <button key={index} className={"option" + (selectedAnswer === option ? " selected" : "")} onClick={() => handleSelectedOption(option)}>{option}</button>
             ))}
 
             <div className="nav-buttons">
                 <button onClick={goToPreviousQuestion} disabled={currentQuestion === 0} className={currentQuestion === 0 ? "disabled-button" : "active-button"}>Previous</button>
-                <button onClick={goToNextQuestion} disabled={!selectedAnswer } className={!selectedAnswer ? "disabled-button" : "active-button"}>{currentQuestion === 2 ? "Finish Quiz" : "Next"}</button>
+                <button onClick={goToNextQuestion} disabled={!selectedAnswer } className={!selectedAnswer ? "disabled-button" : "active-button"}>{currentQuestion === questions.length - 1 ? "Finish Quiz" : "Next"}</button>
             </div>
         </div>
     )
