@@ -1,3 +1,5 @@
+import { useState } from "react"
+
 function Quiz() {
 
     const questions = [
@@ -17,13 +19,21 @@ function Quiz() {
             answer: "JavaScript XML"
         },
     ]
+
+    const [selectedOption, setSelectedOption] = useState("None")
+    const handleSelectedOption = (option) => {
+        setSelectedOption(option)
+    }
+
     return (
         <div>
             <h2>Question 1</h2>
             <p className="question">{questions[0].question}</p>
             {questions[0].options.map((option) =>(
-                <button className="option">{option}</button>
+                <button className="option" onClick={() => handleSelectedOption(option)}>{option}</button>
             ))}
+
+            <p>Selected answer: {selectedOption} </p>
 
             <div className="nav-buttons">
                 <button>Previous</button>
