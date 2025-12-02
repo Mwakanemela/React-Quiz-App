@@ -20,24 +20,42 @@ function Quiz() {
         },
     ]
 
-    const [selectedOption, setSelectedOption] = useState("None")
+
+    const initialAnswers = []
+    const [userAnswers, setUserAnswers] = useState(initialAnswers)
+    const [currentQuestion, setCurrentQuestion] = useState(0)
+
+    const selectedAnswer = userAnswers[currentQuestion]
     const handleSelectedOption = (option) => {
-        setSelectedOption(option)
+        //copy user answers to new user answers
+        const newUserAnswer = [...userAnswers]
+        newUserAnswer[currentQuestion] = option
+
+        setUserAnswers(newUserAnswer)
     }
 
+    const goToNextQuestion = () => {
+        if(currentQuestion < 3) {
+            setCurrentQuestion(currentQuestion => currentQuestion + 1)
+        }
+    }
+
+    const goToPreviousQuestion = () => {
+        if(currentQuestion > 0) {
+            setCurrentQuestion(currentQuestion => currentQuestion - 1)
+        }
+    }
     return (
         <div>
-            <h2>Question 1</h2>
-            <p className="question">{questions[0].question}</p>
-            {questions[0].options.map((option) =>(
-                <button className="option" onClick={() => handleSelectedOption(option)}>{option}</button>
+            <h2>Question {currentQuestion + 1 }</h2>
+            <p className="question">{questions[currentQuestion].question}</p>
+            {questions[currentQuestion].options.map((option) =>(
+                <button className={"option" + (selectedAnswer === option ? " selected" : "")} onClick={() => handleSelectedOption(option)}>{option}</button>
             ))}
 
-            <p>Selected answer: {selectedOption} </p>
-
             <div className="nav-buttons">
-                <button>Previous</button>
-                <button>Next</button>
+                <button onClick={goToPreviousQuestion} disabled={currentQuestion === 0} className={currentQuestion === 0 ? "disabled-button" : "active-button"}>Previous</button>
+                <button onClick={goToNextQuestion} disabled={currentQuestion === 2 || !selectedAnswer } className={!selectedAnswer ? "disabled-button" : "active-button"}>{currentQuestion === 2 ? "Finish Quiz" : "Next"}</button>
             </div>
         </div>
     )
